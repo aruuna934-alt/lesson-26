@@ -1,0 +1,176 @@
+:root {
+    --bg-color: #f0f4f8;
+    --primary-color: #ff6b6b;
+    --secondary-color: #4ecdc4;
+    --correct-color: #2ec4b6;
+    --text-color: #2f3e46;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Arial', sans-serif;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow-x: hidden;
+}
+
+.container {
+    background: white;
+    padding: 20px 15px;
+    border-radius: 24px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+h1 { 
+    font-size: 2rem; 
+    color: var(--primary-color); 
+    margin-bottom: 5px; 
+}
+.subtitle { 
+    color: #7f8c8d; 
+    margin-bottom: 20px; 
+    font-size: 0.95rem; 
+}
+
+.menu-buttons { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+}
+.menu-btn {
+    background: #fff;
+    border: 3px solid #dfe6e9;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 0 #dfe6e9;
+}
+.menu-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #dfe6e9;
+}
+
+/* Оюн экраны */
+.game-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 15px; 
+}
+#back-btn {
+    background: #e74c3c; 
+    color: white; 
+    border: none; 
+    padding: 8px 12px;
+    border-radius: 10px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    font-size: 0.9rem;
+}
+
+/* Лампочка баскычы */
+#hint-btn {
+    background: #f1c40f;
+    border: none;
+    font-size: 1.4rem;
+    padding: 6px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #d35400;
+    transition: all 0.1s ease;
+}
+#hint-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #d35400;
+}
+
+/* Ишарат көрсөтүүчү жай */
+.hint-box {
+    background: #ffeaa7;
+    color: #d35400;
+    padding: 10px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    border: 2px dashed #f1c40f;
+}
+
+/* Торчо (Grid) */
+#grid-container {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+    margin: 0 auto;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    touch-action: none;
+}
+
+.tile {
+    width: 100%;
+    height: 100%;
+    background: #f1f2f6;
+    border-radius: 50%;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    font-size: 4.5vw; 
+    font-weight: 800;
+    cursor: pointer;
+    border: 2px solid #ced6e0;
+    box-shadow: inset 0 -3px 0 #ced6e0;
+}
+
+@media (min-width: 400px) {
+    .tile { font-size: 1.3rem; }
+}
+
+.tile.selected {
+    background-color: #ffeaa7;
+    border-color: #f1c40f;
+    box-shadow: inset 0 -3px 0 #f1c40f;
+}
+
+.tile.found-tile {
+    background-color: var(--correct-color) !important;
+    border-color: #20bf6b !important;
+    color: white;
+    box-shadow: inset 0 -3px 0 #20bf6b !important;
+}
+
+.hidden { display: none !important; }
+
+/* Жеңиш терезеси */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; padding: 20px;
+    z-index: 100;
+}
+.modal-content {
+    background: white; padding: 25px; border-radius: 20px; text-align: center; width: 100%; max-width: 300px;
+}
+.modal-content button {
+    background: var(--secondary-color); color: white; border: none; padding: 12px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 15px; width: 100%;
+}

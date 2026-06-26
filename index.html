@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жашыруун Сөздөр Оюну</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="main-menu" class="container">
+        <h1>СӨЗ ИЗДӨӨ 🌟</h1>
+        <p class="subtitle">Категорияны тандап, жашырылган сөздөрдү тап!</p>
+        
+        <div class="menu-buttons">
+            <button class="menu-btn" onclick="startGame('animals')">🐾 Жаныбарлар</button>
+            <button class="menu-btn" onclick="startGame('cities')">🏙️ Шаарлар</button>
+            <button class="menu-btn" onclick="startGame('items')">🎒 Буюмдар</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="container hidden">
+        <div class="game-header">
+            <button id="back-btn" onclick="showMenu()">⬅ Меню</button>
+            <h2 id="category-title">Категория</h2>
+            <button id="hint-btn" onclick="showHint()">💡</button>
+        </div>
+
+        <div id="hint-display" class="hint-box">Ишарат алуу үчүн лампочканы бас!</div>
+
+        <div id="grid-container"></div>
+    </div>
+
+    <div id="win-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Ураа! Жеңиш! 🎉</h2>
+            <p>Бардык жашыруун сөздөрдү таптыңыз!</p>
+            <button onclick="showMenu()">Башкы бетке кайттуу</button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
